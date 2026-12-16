@@ -450,7 +450,7 @@ void KZAnticheatService::AnalyzeNullsForAxis(const std::deque<InputEvent> &event
 		std::string details = tinyformat::format(
 			"Nulls detection on axis %s. Streak: %d/%d, perfect %d, UL: %d, OL: %d, loss/switch: %.2f ms, FPS: %.2f", axisName, maxConsecutivePerfect,
 			adjustedRequiredPerfectCstrafes, numPerfect, numUnderlaps, numOverlaps, meanSwitchLoss * 1000, 1 / medianFramerate);
-		this->MarkInfraction(KZAnticheatService::Infraction::Type::Nulls, details);
+		(void)details;
 	}
 
 	if (kz_ac_nulls_debug.Get())
